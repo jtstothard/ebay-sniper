@@ -17,6 +17,15 @@ updates:
       pip:
         patterns:
           - "*"
+    ignore:
+      # python-telegram-bot 22.x pins httpx>=0.27,<0.29, so an httpx 0.29+ bump
+      # makes the whole pip group unresolvable (pip ResolutionImpossible on
+      # `pip install -e '.[dev]'`). Proven with python-telegram-bot 22.8 +
+      # httpx 0.29: CI's test (3.13) job fails at install time. Drop this
+      # ignore once python-telegram-bot supports httpx 0.29+; the cap in
+      # pyproject.toml must go at the same time.
+      - dependency-name: httpx
+        versions: [">=0.29"]
 
   - package-ecosystem: docker
     directory: /
